@@ -19,6 +19,7 @@ Root tạm cho **vivo X80 Pro bản MediaTek Dimensity 9000 (MT6983)** — mã m
 - [root/README.md](root/README.md) — chạy root tạm (PC hoặc điện thoại).
 - [docs/VERSIONS.md](docs/VERSIONS.md) — phiên bản áp dụng và cách kiểm tra.
 - [docs/UNLOCK_NOTES.md](docs/UNLOCK_NOTES.md) — vì sao không unlock được bootloader.
+- [docs/OPTIMIZATION.md](docs/OPTIMIZATION.md) — tối ưu máy: 70 gói đã tắt, 18 gói tắt bằng root, việc cần làm lại sau reboot.
 
 ## Cảnh báo
 

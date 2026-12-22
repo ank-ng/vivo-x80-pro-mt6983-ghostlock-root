@@ -20,7 +20,18 @@
 # Dùng: bash ~/phone_root.sh
 set -u
 
-KIT=/sdcard/ghostroot
+# Tự tìm bộ kit: ưu tiên /sdcard/ghostroot, fallback ~/ghostroot (khi Termux
+# chưa được cấp quyền đọc bộ nhớ ngoài).
+if [ -f /sdcard/ghostroot/gl_pd2186_a15 ]; then
+  KIT=/sdcard/ghostroot
+elif [ -f "$HOME/ghostroot/gl_pd2186_a15" ]; then
+  KIT="$HOME/ghostroot"
+elif [ -f /data/data/com.termux/files/home/ghostroot/gl_pd2186_a15 ]; then
+  KIT=/data/data/com.termux/files/home/ghostroot
+else
+  KIT=/sdcard/ghostroot
+fi
+echo "KIT=$KIT"
 ADB=adb
 T=/data/local/tmp
 MANAGER=com.sakisu.sakisu
