@@ -23,10 +23,13 @@ Chỉ dùng cho đúng phiên bản: Android 15 `PD2186B_A_15.3.19.1.W10`, kerne
 
 ## Cách B — Chỉ điện thoại
 
-1. Cài Termux: `pkg update && pkg install android-tools python`
+1. Cài **Termux bản F-Droid/GitHub** (bản Google Play không hỗ trợ plugin/script ngoài). Trong Termux: `pkg update && pkg install android-tools python`.
 2. Copy nội dung `root/` vào `/sdcard/ghostroot/` (đúng tên file), copy `phone_*.sh` vào `~`.
-3. Bật Wi-Fi + Wireless debugging; pair lần đầu: `adb pair 127.0.0.1:<port>`.
-4. Mỗi lần reboot:
+3. **Cổng ADB cố định (khuyên dùng):** sau khi có root lần đầu, bật bền cổng 5555:
+   `runcon u:r:init:s0 setprop persist.adb.tcp.port 5555` (hoặc `adb tcpip 5555`).
+   Sau đó không cần Wireless Debugging/pairing nữa — script tự `adb connect 127.0.0.1:5555`.
+   (Không có cổng 5555 thì cần bật Wireless debugging + pair; script có fallback mDNS/Python scan.)
+4. Mỗi lần reboot (máy về trạng thái sạch, mất root):
 
    ```sh
    bash ~/phone_adb_connect.sh
@@ -34,6 +37,9 @@ Chỉ dùng cho đúng phiên bản: Android 15 `PD2186B_A_15.3.19.1.W10`, kerne
    ```
 
 5. Khi script mở SakiSU: bấm **Cho phép**, vào Cài đặt bật **ADB Root**.
+6. Không cài Termux:Boot — auto-boot dễ bị vivo đóng băng (cần tắt freeze toàn máy, hao pin). Tự chạy 2 lệnh trên sau reboot.
+
+> Nếu `phone_root.sh` báo `stage failed` / `restore-fail` hoặc máy tự reboot: chờ boot rồi chạy lại (1 attempt/boot, pin >50%).
 
 ## Kiểm tra thành công
 

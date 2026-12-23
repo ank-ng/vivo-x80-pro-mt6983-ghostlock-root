@@ -20,12 +20,12 @@ $adb="adb"
 | G3 | Cần bật **ADB Root** / cấp **Superuser** / “Lệnh su truyền thống” trong SakiSU | Thao tác trong app trên điện thoại |
 | G4 | Chạy exploit thật (rủi ro panic ~10%) | Xác nhận đồng ý; pin >50% |
 | G5 | `fastboot flashing unlock` / flash / wipe `/data` | **Không thử** — vivo từ chối `unknown command` |
-| G6 | Pair/connect Wireless Debugging | Bật wireless debugging, nhập port/mã pair |
+| G6 | Chưa bật cổng ADB 5555 cố định (mất sau khi cài lại) | Chạy trên máy có root: `runcon u:r:init:s0 setprop persist.adb.tcp.port 5555`; nếu chưa có thì bật Wireless debugging + pair một lần |
 | G7 | Máy không nhận adb/fastboot, bootloop, panic liên tục | Dừng mọi thao tác, báo lại |
 
 ## Cây quyết định
 
-- **Root lại sau reboot**: nếu `kernelsu` chưa có → chạy `root/scripts/onekey_root.ps1` (PC) hoặc `phone_adb_connect.sh` + `phone_root.sh` (điện thoại). Trong lúc chạy chỉ mở 1 `tail -f`, không polling adb. KSU load xong → G3.
+- **Root lại sau reboot**: nếu `kernelsu` chưa có → chạy `root/scripts/onekey_root.ps1` (PC) hoặc `phone_adb_connect.sh` + `phone_root.sh` (điện thoại, Termux F-Droid; cổng 5555 nếu đã bật). Trong lúc chạy chỉ mở 1 `tail -f`, không polling adb. KSU load xong → G3.
 - **Unlock bootloader**: không có lệnh fastboot nào dùng được (xem [docs/UNLOCK_NOTES.md](docs/UNLOCK_NOTES.md)). Không thử lại.
 - **Root vĩnh viễn**: không thể khi bootloader khóa.
 - **Máy tự reboot khi exploit**: bình thường (~10%); chờ boot, chạy lại từ đầu.

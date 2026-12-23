@@ -8,6 +8,7 @@ Cập nhật: 2026-12-22 (sau nhiều lần reboot, đo bằng ADB).
 |---|---|
 | KernelSU | **không load** (root tạm mất sau reboot, `Enforcing`) |
 | `persist.adb.tcp.port` | `5555` (sống qua reboot, adbd tự mở cổng 5555 — không cần Wireless Debugging/pairing) |
+| Gói disabled | **72** (`pm list packages -d`; giữ `com.vivo.smartshot` để chụp/ghi màn hình) |
 | Gói disabled | **70** (`pm list packages -d`) |
 | HAL vân tay | `stopped` (không có cảm biến do thay màn hình) |
 | `pemMonsterState` | `1` (bị `com.vivo.pem` ghi lại lúc boot — cần set `0` sau mỗi lần root) |
